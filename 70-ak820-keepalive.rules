@@ -1,0 +1,3 @@
+# Ajazz AK820 Pro 2.4G dongle (SONiX 0c45:fdfd): start one keepalive per hidraw node.
+# The binary itself decides which nodes are the vendor interfaces and leaves the rest alone.
+ACTION=="add", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="fdfd", ATTRS{product}=="2.4G Dongle", TAG+="systemd", ENV{SYSTEMD_WANTS}+="ak820-keepalive@%k.service"

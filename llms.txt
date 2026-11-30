@@ -1,0 +1,10 @@
+# Ajazz AK820 Pro Linux 2.4G dongle fix
+
+> Fixes the Ajazz AK820 Pro wireless keyboard (2.4G dongle, USB ID 0c45:fdfd "Microdia 2.4G Dongle") that stops working on Linux after it sleeps and only recovers when the dongle is replugged. A small Rust daemon, started by udev and systemd, keeps the dongle's two vendor HID interfaces open so its radio link does not stall.
+
+- [README](https://github.com/Lucian-Adrian/ajazz-ak820-pro-linux-dongle-fix/blob/main/README.md): symptom, cause, install, uninstall, alternatives
+- [AGENTS.md](https://github.com/Lucian-Adrian/ajazz-ak820-pro-linux-dongle-fix/blob/main/AGENTS.md): step-by-step diagnosis and fix for AI agents
+- [diagnose.sh](https://github.com/Lucian-Adrian/ajazz-ak820-pro-linux-dongle-fix/blob/main/diagnose.sh): read-only device and service check
+- [install.sh](https://github.com/Lucian-Adrian/ajazz-ak820-pro-linux-dongle-fix/blob/main/install.sh): build and install (needs cargo and sudo)
+
+Quick install: `git clone https://github.com/Lucian-Adrian/ajazz-ak820-pro-linux-dongle-fix && cd ajazz-ak820-pro-linux-dongle-fix && ./install.sh`

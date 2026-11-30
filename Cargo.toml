@@ -1,0 +1,17 @@
+[package]
+name = "ak820-keepalive"
+version = "0.1.0"
+edition = "2021"
+description = "Linux fix for the Ajazz AK820 Pro 2.4G dongle (0c45:fdfd) that stops working after the keyboard sleeps"
+license = "MIT"
+repository = "https://github.com/Lucian-Adrian/ajazz-ak820-pro-linux-dongle-fix"
+keywords = ["ajazz", "ak820", "hid", "usb", "linux"]
+publish = false
+
+[dependencies]
+
+[profile.release]
+opt-level = "s"
+lto = true
+panic = "abort"
+strip = true

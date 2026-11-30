@@ -1,0 +1,34 @@
+[Unit]
+Description=Keep Ajazz AK820 Pro 2.4G dongle polled (%I)
+Documentation=https://github.com/Lucian-Adrian/ajazz-ak820-pro-linux-dongle-fix
+BindsTo=dev-%i.device
+After=dev-%i.device
+
+[Service]
+Type=simple
+ExecStart=/usr/local/libexec/ak820-keepalive/ak820-keepalive run /dev/%I
+Restart=on-failure
+RestartSec=2
+
+# Reads one device node; everything else is locked down.
+DevicePolicy=closed
+DeviceAllow=/dev/%I r
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native

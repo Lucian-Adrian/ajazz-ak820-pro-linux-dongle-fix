@@ -14,6 +14,8 @@ cd ajazz-ak820-pro-linux-dongle-fix
 ./diagnose.sh           # shows whether the fix is active
 ```
 
+If you do not have cargo: `sudo dnf install cargo` (Fedora), `sudo apt install cargo` (Debian, Ubuntu), `sudo pacman -S rust` (Arch), or use [rustup](https://rustup.rs).
+
 Remove it with `./uninstall.sh`.
 
 ## Is this your problem?

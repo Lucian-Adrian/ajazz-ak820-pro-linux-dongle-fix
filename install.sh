@@ -15,6 +15,10 @@ cargo build --release --quiet
 sudo install -D -m 755 target/release/ak820-keepalive "$BIN"
 sudo install -m 644 ak820-keepalive@.service "$UNIT"
 sudo install -m 644 70-ak820-keepalive.rules "$RULE"
+# On SELinux systems (Fedora, Bazzite) give the new files their default labels.
+if command -v restorecon >/dev/null; then
+	sudo restorecon -R "$(dirname "$BIN")" "$UNIT" "$RULE" || true
+fi
 sudo systemctl daemon-reload
 sudo udevadm control --reload
 # Re-fire "add" for an already-plugged-in dongle so it starts without a replug.

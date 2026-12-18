@@ -177,4 +177,29 @@ mod tests {
         assert!(!is_vendor_descriptor(&[0x06, 0x60, 0xff]));
         assert!(!is_vendor_descriptor(&[]));
     }
+
+    #[test]
+    fn requires_an_exact_vendor_signature_at_the_start() {
+        for signature in super::VENDOR_DESCRIPTORS {
+            for len in 0..signature.len() {
+                assert!(!is_vendor_descriptor(&signature[..len]));
+            }
+
+            // Every byte matters, including the usage ID and HID item tags.
+            for index in 0..signature.len() {
+                for bit in 0..8 {
+                    let mut changed = signature;
+                    changed[index] ^= 1 << bit;
+                    assert!(
+                        !is_vendor_descriptor(&changed),
+                        "accepted altered signature {changed:02x?}"
+                    );
+                }
+            }
+
+            let mut prefixed = vec![0x00];
+            prefixed.extend_from_slice(&signature);
+            assert!(!is_vendor_descriptor(&prefixed));
+        }
+    }
 }

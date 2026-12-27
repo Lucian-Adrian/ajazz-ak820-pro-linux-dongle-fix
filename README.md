@@ -69,7 +69,7 @@ Other distros use the same kernel interfaces (`hidraw`, udev, systemd) and shoul
 ## Building and testing
 
 ```sh
-cargo test      # unit tests for the report-descriptor matching
+cargo test      # unit tests for descriptor matching and CLI integration tests
 cargo build --release
 ```
 

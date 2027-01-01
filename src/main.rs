@@ -149,12 +149,18 @@ fn run(node: &str) -> ExitCode {
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().collect();
     match args.as_slice() {
-        [_, cmd, node] if cmd == "run" && node.starts_with("/dev/hidraw") => run(node),
+        [_, cmd, node] if cmd == "run" && is_hidraw_node(node) => run(node),
         _ => {
             eprintln!("usage: ak820-keepalive run /dev/hidrawN");
             ExitCode::from(2)
         }
     }
+}
+
+fn is_hidraw_node(node: &str) -> bool {
+    node.strip_prefix("/dev/hidraw").is_some_and(|number| {
+        !number.is_empty() && number.bytes().all(|byte| byte.is_ascii_digit())
+    })
 }
 
 #[cfg(test)]

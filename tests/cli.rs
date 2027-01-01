@@ -7,6 +7,7 @@ fn invalid_arguments_report_usage_and_exit_with_status_two() {
         &["run"],
         &["unknown", "/dev/hidraw0"],
         &["run", "hidraw0"],
+        &["run", "/dev/hidrawoops"],
         &["run", "/dev/input/event0"],
         &["run", "/dev/hidraw0", "extra"],
     ];
